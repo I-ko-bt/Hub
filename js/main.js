@@ -145,6 +145,8 @@
     if (ns._iosGuardBound) return;
     ns._iosGuardBound = true;
 
+    let lastTouchEnd = 0;
+
     document.addEventListener('contextmenu', (e) => {
         if (e.target && e.target.closest('button, .handset')) {
             e.preventDefault();
@@ -161,6 +163,26 @@
         const btn = e.target && e.target.closest('button[data-cmd], button[data-action]');
         if (btn && e.cancelable) {
             e.preventDefault();
+        }
+    }, { passive: false });
+
+    document.addEventListener('dblclick', (e) => {
+        if (e.cancelable) {
+            e.preventDefault();
+        }
+    }, { passive: false });
+
+    document.addEventListener('touchend', (e) => {
+        const target = e.target;
+        const disabledBtn = target && target.closest('button:disabled, button[disabled]');
+        const onInteractiveBtn = target && target.closest('button:not(:disabled):not([disabled])');
+
+        if (disabledBtn || !onInteractiveBtn) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 350 && e.cancelable) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
         }
     }, { passive: false });
 })();
