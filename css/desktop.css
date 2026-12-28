@@ -1,0 +1,147 @@
+.viewport-stage {
+    padding: clamp(24px, 4vmin, 48px);
+}
+
+.handset,
+#handset {
+    width: max-content;
+    max-width: none;
+    padding: 28px 34px;
+    border-radius: 28px;
+    display: grid;
+    grid-template-columns: auto auto auto;
+    grid-template-areas:
+        "media controls modes"
+        "media controls macros";
+    align-items: center;
+    justify-content: center;
+    column-gap: 32px;
+    row-gap: 14px;
+}
+
+/* Khu vực Media (Cột trái) */
+.media-cluster {
+    grid-area: media;
+    width: auto;
+    gap: 14px;
+    padding-right: 32px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.media-row-main {
+    grid-template-columns: 58px 86px 58px;
+    gap: 12px;
+}
+
+.btn-transport {
+    height: 58px;
+    border-radius: 18px;
+    --icon-size: 24px;
+}
+
+.btn-play-center {
+    width: 86px;
+    height: 86px;
+}
+
+.btn-play-center svg {
+    width: 38px;
+    height: 38px;
+}
+
+.media-row-seek {
+    grid-template-columns: repeat(2, 108px);
+    gap: 10px;
+}
+
+.btn-seek {
+    height: 42px;
+    font-size: 14px;
+}
+
+/* Khu vực Rocker Độ sáng & Âm lượng (Cột giữa) */
+.controls-mid {
+    grid-area: controls;
+    width: auto;
+    grid-template-columns: repeat(2, 82px);
+    gap: 18px;
+    padding-right: 32px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rocker-pill {
+    width: 76px;
+    height: 176px;
+    border-radius: 38px;
+    padding: 8px 0;
+}
+
+.rocker-btn {
+    width: 56px;
+    height: 48px;
+    font-size: 28px;
+}
+
+.rocker-mute-btn {
+    width: 48px;
+    height: 48px;
+}
+
+.rocker-bri .rocker-icon {
+    width: 54px;
+    height: 54px;
+    --icon-size: 32px;
+}
+
+/* Khu vực Mode & Macro (Cột phải) */
+.mode-row {
+    grid-area: modes;
+    grid-template-columns: repeat(2, 92px);
+    gap: 12px;
+    align-self: end;
+}
+
+.macro-row {
+    grid-area: macros;
+    grid-template-columns: repeat(2, 92px);
+    gap: 12px;
+    align-self: start;
+}
+
+.btn-pill,
+.btn-macro {
+    height: 62px;
+    border-radius: 14px;
+}
+
+/* Cột 3 (Modes & Macros): thắng specificity với #btnShuffle / #btnRepeat trong remote.css */
+#btnShuffle .icon-mask,
+#btnRepeat .icon-mask {
+    --mask-size: 32px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+}
+
+#macro-automatic .macro-automatic-canvas {
+    width: 32px;
+    height: 32px;
+}
+
+#macro-manual .icon-mask {
+    --mask-size: 32px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+}
+
+/* Hiệu ứng hover mượt cho chuột trên Desktop */
+button:not(:disabled):hover {
+    filter: brightness(1.12);
+}
+
+.rocker-btn:not(:disabled):hover {
+    background: var(--btn-highlight-soft);
+}

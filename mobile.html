@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Hardware Remote - Mobile</title>
+  <link rel="icon" type="png" href="./icons/favicon.png">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/remote.css">
+  <link rel="stylesheet" href="./css/mobile.css">
+</head>
+
+<body>
+  <div class="viewport-stage" id="viewportStage">
+    <main class="handset" id="handset">
+      <section class="media-cluster" aria-label="Điều khiển phát nhạc">
+        <div class="media-row-main">
+          <button type="button" class="btn-transport" aria-label="Bài trước" data-action="prev">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+            </svg>
+          </button>
+
+          <button type="button" class="btn-play-center" id="btnPlay" aria-label="Phát hoặc tạm dừng"
+            aria-pressed="false" onclick="togglePlay()">
+            <svg class="icon-play" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg class="icon-pause" viewBox="0 0 24 24">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+            </svg>
+          </button>
+
+          <button type="button" class="btn-transport" aria-label="Bài tiếp" data-action="next">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="media-row-seek">
+          <button type="button" class="btn-seek" aria-label="Tua lùi 5 giây" data-action="seek-back">
+            <svg viewBox="0 0 24 24">
+              <path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z" />
+            </svg>
+            5
+          </button>
+          <button type="button" class="btn-seek btn-seek--forward" aria-label="Tua tới 5 giây"
+            data-action="seek-forward">
+            5
+            <svg viewBox="0 0 24 24">
+              <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="controls-mid" aria-label="Điều chỉnh độ sáng và âm lượng">
+        <div class="rocker-pill rocker-bri">
+          <button type="button" class="rocker-btn" id="btnBriUp" aria-label="Tăng độ sáng"
+            onclick="changeBrightness(1)">+</button>
+          <span class="rocker-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 7a5 5 0 100 10 5 5 0 000-10zm0-5a1 1 0 011 1v2a1 1 0 11-2 0V3a1 1 0 011-1zm0 16a1 1 0 011 1v2a1 1 0 11-2 0v-2a1 1 0 011-1zm10-7a1 1 0 01-1 1h-2a1 1 0 110-2h2a1 1 0 011 1zM6 12a1 1 0 01-1 1H3a1 1 0 110-2h2a1 1 0 011 1z" />
+            </svg>
+          </span>
+          <button type="button" class="rocker-btn" id="btnBriDown" aria-label="Giảm độ sáng"
+            onclick="changeBrightness(-1)">−</button>
+        </div>
+
+        <div class="rocker-pill rocker-vol">
+          <button type="button" class="rocker-btn" id="btnVolUp" aria-label="Tăng âm lượng" data-cmd="vol_up">+</button>
+          <button type="button" class="rocker-mute-btn" id="btnMute" aria-label="Tắt hoặc bật tiếng"
+            aria-pressed="false" onclick="toggleMute()">
+            <span class="icon-mask" id="volumeIcon" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="rocker-btn" id="btnVolDown" aria-label="Giảm âm lượng"
+            data-cmd="vol_down">−</button>
+        </div>
+      </section>
+
+      <div class="mode-row" aria-label="Chế độ phát">
+        <button type="button" class="btn-pill" id="btnShuffle" aria-label="Trộn bài" aria-pressed="false"
+          onclick="toggleShuffle()">
+          <span class="icon-mask" id="shuffleIcon" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="btn-pill" id="btnRepeat" aria-label="Lặp lại: Tắt" onclick="cycleRepeat()">
+          <span class="icon-mask" id="repeatIcon" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <footer class="macro-row">
+        <button type="button" class="btn-macro" id="macro-automatic" aria-label="Macro automatic" aria-pressed="false"
+          onclick="toggleMacroAutomatic()">
+          <canvas class="macro-automatic-canvas" id="macroAutomaticCanvas" width="22" height="22"
+            aria-hidden="true"></canvas>
+        </button>
+
+        <button type="button" class="btn-macro" id="macro-manual" aria-label="Macro manual" disabled
+          data-cmd="macro_manual">
+          <span class="icon-mask" aria-hidden="true"></span>
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="./js/constants.js"></script>
+  <script src="./js/state.js"></script>
+  <script src="./js/dom.js"></script>
+  <script src="./js/mqtt-client.js"></script>
+  <script src="./js/macro-automatic.js"></script>
+  <script src="./js/ui-sync.js"></script>
+  <script src="./js/actions.js"></script>
+  <script src="./js/mobile.js"></script>
+  <script src="./js/viewport.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+
+</html>

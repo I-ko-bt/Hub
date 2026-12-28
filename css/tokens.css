@@ -1,0 +1,132 @@
+:root {
+    /* Kích thước chung */
+    --ctrl-btn-h: 36px;
+
+    /* Nền & khung máy */
+    --bg-env: #07080c;
+    --chassis-start: #212633;
+    --chassis-mid: #11141c;
+    --chassis-end: #0c0e14;
+    --chassis: linear-gradient(175deg, var(--chassis-start) 0%, var(--chassis-mid) 55%, var(--chassis-end) 100%);
+    --chassis-border: rgba(125, 211, 252, 0.14);
+    --chassis-glow: rgba(168, 85, 247, 0.06);
+
+    /* Màu chữ / icon nền tảng */
+    --oled-text: #e2e8f0;
+    --text-bright: #f8fafc;
+    --text-white: #ffffff;
+    --text-muted: #94a3b8;
+    --icon-muted: #64748b;
+    --led-accent: #38bdf8;
+    --led-accent-soft: rgba(56, 189, 248, 0.14);
+    --led-accent-border: rgba(186, 230, 253, 0.42);
+    --led-accent-glow: rgba(125, 211, 252, 0.16);
+    --seek-text: #93c5fd;
+
+    /* Bề mặt nút & bóng đổ */
+    --btn-bg-start: #272c35;
+    --btn-bg-end: #1a1e24;
+    --btn-bg: linear-gradient(180deg, var(--btn-bg-start) 0%, var(--btn-bg-end) 100%);
+    --btn-border: rgba(255, 255, 255, 0.06);
+    --btn-border-strong: rgba(255, 255, 255, 0.08);
+    --btn-highlight-soft: rgba(255, 255, 255, 0.08);
+    --btn-highlight-mid: rgba(255, 255, 255, 0.1);
+    --btn-highlight-top: rgba(255, 255, 255, 0.12);
+    --btn-highlight-strong: rgba(255, 255, 255, 0.14);
+    --btn-highlight-bright: rgba(255, 255, 255, 0.22);
+    --shadow-dark-sm: rgba(0, 0, 0, 0.5);
+    --shadow-dark-md: rgba(0, 0, 0, 0.55);
+    --shadow-dark-lg: rgba(0, 0, 0, 0.6);
+    --shadow-dark-xl: rgba(0, 0, 0, 0.65);
+    --shadow-dark-inset: rgba(0, 0, 0, 0.75);
+    --shadow-dark-deep: rgba(0, 0, 0, 0.82);
+
+    --btn-shadow: 0 4px 10px var(--shadow-dark-md), inset 0 1px 0 var(--btn-highlight-top);
+    --btn-active-shadow: inset 0 3px 6px var(--shadow-dark-inset);
+
+    /* Transport & Play */
+    --transport-bg-start: #3b4659;
+    --transport-bg-end: #1c222d;
+    --play-idle-start: #161d1a;
+    --play-idle-end: #101417;
+    --play-idle-border: rgba(74, 222, 128, 0.18);
+    --play-idle-text: #3b6e4c;
+    --play-active-text: #4ade80;
+    --play-active-start: #123320;
+    --play-active-end: #0d1914;
+    --play-active-border: rgba(34, 197, 94, 0.72);
+    --play-active-glow: rgba(34, 197, 94, 0.22);
+
+    /* Rocker nền chung */
+    --rocker-bg-start: #222730;
+    --rocker-bg-end: #16191f;
+
+    /* Độ sáng (Brightness) */
+    --bri-text: #fef9c3;
+    --bri-border: rgba(254, 249, 195, 0.34);
+    --bri-border-max: rgba(255, 251, 235, 0.65);
+    --bri-border-0: rgba(148, 163, 184, 0.26);
+    --bri-bg-edge: rgba(23, 22, 19, 0.96);
+    --bri-active-bg: rgba(254, 249, 195, 0.16);
+    --bri-glow-max: rgba(254, 249, 195, 0.22);
+    --bri-inset-max: rgba(254, 249, 195, 0.2);
+    --bri-text-shadow: rgba(254, 249, 195, 0.35);
+
+    /* Âm lượng (Volume & Mute) */
+    --accent-vol: #cbd5e1;
+    --vol-muted-tint: #b8c0cc;
+    --vol-active-bg: rgba(203, 213, 225, 0.14);
+    --vol-mute-core-start: rgba(255, 255, 255, 0.09);
+    --vol-mute-core-end: rgba(15, 19, 26, 0.92);
+    --vol-mute-border: rgba(203, 213, 225, 0.35);
+
+    --vol-low-text: #4ade80;
+    --vol-low-border: rgba(34, 197, 94, 0.58);
+    --vol-mid-text: #facc15;
+    --vol-mid-border: rgba(234, 179, 8, 0.72);
+    --vol-high-text: #f87171;
+    --vol-high-border: rgba(239, 68, 68, 0.65);
+
+    --accent-overdrive: #d946ef;
+    --overdrive-border: rgba(217, 70, 239, 0.78);
+    --overdrive-border-soft: rgba(217, 70, 239, 0.75);
+    --overdrive-glow: rgba(217, 70, 239, 0.28);
+
+    --accent-mute: #ef4444;
+    --mute-border: rgba(239, 68, 68, 0.85);
+    --mute-bg-start: rgba(127, 29, 29, 0.45);
+    --mute-bg-end: rgba(20, 12, 14, 0.96);
+    --mute-glow: rgba(220, 38, 38, 0.32);
+
+    /* Shuffle */
+    --shuffle-active-text: #e9d5ff;
+    --shuffle-bg-start: #2e1847;
+    --shuffle-bg-end: #171221;
+    --shuffle-border: rgba(168, 85, 247, 0.85);
+    --shuffle-glow: rgba(168, 85, 247, 0.32);
+
+    /* Repeat */
+    --repeat-active-text: #fde68a;
+    --repeat-bg-start: #3b240c;
+    --repeat-bg-end: #1b140d;
+    --repeat-border: rgba(245, 158, 11, 0.85);
+    --repeat-glow: rgba(245, 158, 11, 0.32);
+
+    /* Macro Automatic */
+    --macro-automatic-text: #fdba74;
+    --macro-automatic-border: rgba(249, 115, 22, 0.22);
+    --macro-automatic-active-text: #fed7aa;
+    --macro-automatic-bg-start: #3a2314;
+    --macro-automatic-bg-end: #1b1411;
+    --macro-automatic-active-border: rgba(249, 115, 22, 0.75);
+    --macro-automatic-glow: rgba(249, 115, 22, 0.25);
+
+    /* Macro Manual */
+    --macro-manual-text: #c7d2fe;
+    --macro-manual-border: rgba(99, 102, 241, 0.35);
+    --macro-manual-active-text: #e0e7ff;
+    --macro-manual-bg-start: #222547;
+    --macro-manual-bg-end: #131526;
+    --macro-manual-active-border: rgba(99, 102, 241, 0.8);
+    --macro-manual-glow: rgba(99, 102, 241, 0.28);
+}

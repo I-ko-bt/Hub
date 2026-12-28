@@ -1,0 +1,11 @@
+.viewport-stage {
+    padding: clamp(12px, 2.5vmin, 32px);
+}
+
+.handset,
+#handset {
+    max-width: 312px;
+    padding: 18px 14px;
+    flex-direction: column;
+    gap: 14px;
+}
