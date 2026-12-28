@@ -1,0 +1,109 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'SF Pro Display', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--bg-env, #090a0d);
+    color: var(--oled-text);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.viewport-stage,
+.handset,
+#handset {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.viewport-stage {
+    width: 100%;
+    height: 100dvh;
+    padding: clamp(12px, 2.5vmin, 32px);
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.handset,
+#handset {
+    flex: 0 0 auto;
+    width: fit-content;
+    height: auto;
+    background: var(--chassis);
+    border: 1px solid var(--chassis-border);
+    border-radius: 30px;
+    box-shadow:
+        0 24px 60px var(--shadow-dark-deep),
+        0 0 0 1px var(--chassis-glow),
+        inset 0 1px 0 var(--btn-highlight-top);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transform-origin: center center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+button,
+button * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+button {
+    border: 1px solid var(--btn-border);
+    background: var(--btn-bg);
+    color: var(--accent-vol);
+    box-shadow: var(--btn-shadow);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+    transition: background-color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, color 0.08s ease;
+    outline: none;
+}
+
+button:active {
+    box-shadow: var(--btn-active-shadow);
+    transform: translateY(1px);
+}
+
+button:focus-visible {
+    box-shadow: 0 0 0 2px var(--led-accent), var(--btn-shadow);
+}
+
+svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    background: transparent;
+    overflow: hidden;
+    shape-rendering: auto;
+    pointer-events: none;
+}
+
+button svg {
+    width: var(--icon-size, 20px);
+    height: var(--icon-size, 20px);
+    flex-shrink: 0;
+}
